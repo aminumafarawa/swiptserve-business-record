@@ -1,17 +1,1 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SwiptServe Business Record</title>
-<style>body{font-family:Arial;margin:20px;background:#f4f4f4}input,select,button{width:100%;padding:12px;margin:6px 0}button{background:green;color:#fff;border:0}.card{background:#fff;padding:15px;margin:10px 0;border-radius:10px}</style></head>
-<body><h2>SwiptServe Business Record</h2>
-<input id="name" placeholder="Customer / Item name">
-<input id="amount" type="number" placeholder="Amount ₦">
-<select id="type"><option>Income</option><option>Expense</option></select>
-<button onclick="add()">Save Record</button>
-<h3 id="total"></h3><div id="list"></div>
-<script>
-let r=JSON.parse(localStorage.getItem('records')||'[]');
-function show(){let t=0;list.innerHTML='';r.forEach((x,i)=>{t+=x.type=='Income'?+x.amount:-x.amount;list.innerHTML+=`<div class="card"><b>${x.name}</b><br>${x.type}: ₦${x.amount}<br><button onclick="del(${i})">Delete</button></div>`});total.innerText='Balance: ₦'+t}
-function add(){if(!name.value||!amount.value)return alert('Fill all');r.push({name:name.value,amount:amount.value,type:type.value});localStorage.setItem('records',JSON.stringify(r));name.value='';amount.value='';show()}
-function del(i){r.splice(i,1);localStorage.setItem('records',JSON.stringify(r));show()}
-show();
-</script></body></html>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SwiftServe</title><style>body{font-family:Arial;background:#f4f6f8;padding:20px}.box{background:#fff;padding:20px;border-radius:15px}input,select,button{width:100%;padding:14px;margin:8px 0;font-size:16px}button{background:#16803c;color:#fff;border:0;border-radius:10px}li{background:#eef;padding:10px;margin:6px 0;list-style:none}</style></head><body><div class="box"><h2>SwiftServe Business Record</h2><h3>Balance: ₦<span id="total">0</span></h3><input id="cust" placeholder="Customer Name"><input id="amt" type="number" placeholder="Amount"><select id="typ"><option>Income</option><option>Expense</option></select><button onclick="add()">Save Record</button><ul id="list"></ul></div><script>let bal=0;function add(){let c=document.getElementById('cust').value;let a=Number(document.getElementById('amt').value);let t=document.getElementById('typ').value;if(!c||!a){alert('Fill all');return}bal+=t=='Income'?a:-a;document.getElementById('total').innerText=bal.toLocaleString();let li=document.createElement('li');li.innerText=c+' - '+t+' - ₦'+a.toLocaleString();document.getElementById('list').appendChild(li);document.getElementById('cust').value='';document.getElementById('amt').value=''}</script></body></html>
