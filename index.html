@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SwiftServe</title><style>body{font-family:Arial;background:#f4f6f8;padding:20px}.box{background:#fff;padding:20px;border-radius:15px}input,select,button{width:100%;padding:14px;margin:8px 0;font-size:16px}button{background:#16803c;color:#fff;border:0;border-radius:10px}li{background:#eef;padding:10px;margin:6px 0;list-style:none}</style></head><body><div class="box"><h2>SwiftServe Business Record</h2><h3>Balance: ₦<span id="total">0</span></h3><input id="cust" placeholder="Customer Name"><input id="amt" type="number" placeholder="Amount"><select id="typ"><option>Income</option><option>Expense</option></select><button onclick="add()">Save Record</button><ul id="list"></ul></div><script>let rec=JSON.parse(localStorage.getItem('swift')||'[]');function show(){let bal=0;let list=document.getElementById('list');list.innerHTML='';rec.forEach(r=>{bal+=r.t=='Income'?r.a:-r.a;let li=document.createElement('li');li.innerText=r.c+' - '+r.t+' - ₦'+r.a.toLocaleString();list.appendChild(li)});document.getElementById('total').innerText=bal.toLocaleString()}function add(){let c=document.getElementById('cust').value;let a=Number(document.getElementById('amt').value);let t=document.getElementById('typ').value;if(!c||!a){alert('Fill all');return}rec.push({c:c,a:a,t:t});localStorage.setItem('swift',JSON.stringify(rec));show();document.getElementById('cust').value='';document.getElementById('amt').value=''}show()</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiptServe Business Record</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px;text-align:center}
+.box{background:#fff;max-width:500px;margin:30px auto;padding:25px;border-radius:15px;box-shadow:0 2px 10px #ddd}
+h1{color:#0a7a42}
+.balance{font-size:32px;font-weight:bold;margin:15px 0}
+button{background:#0a7a42;color:#fff;border:0;padding:13px 20px;margin:6px;border-radius:8px;font-size:16px}
+#records{text-align:left;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>SwiptServe Business Record</h1>
+<p>Welcome to SwiptServe</p>
+<p>Record your daily sales and expenses easily.</p>
+<div class="balance" id="balance">₦0.00</div>
+<button onclick="recordSale()">Record Sale</button>
+<button onclick="viewRecords()">View Records</button>
+<div id="records"></div>
+</div>
+<script>
+let records=JSON.parse(localStorage.getItem('swiptserve')||'[]');
+function show(){
+let total=records.reduce((a,b)=>a+b,0);
+document.getElementById('balance').textContent='₦'+total.toLocaleString()+'.00';
+}
+function recordSale(){
+let amount=prompt('Enter sale amount (₦):');
+if(amount && !isNaN(amount)){
+records.push(Number(amount));
+localStorage.setItem('swiptserve',JSON.stringify(records));
+show();
+alert('Sale recorded!');
+}
+}
+function viewRecords(){
+let html='<h3>Records</h3>';
+if(records.length===0) html+='<p>No records yet.</p>';
+records.forEach((r,i)=>{html+='<p>'+(i+1)+'. ₦'+r.toLocaleString()+'</p>'});
+document.getElementById('records').innerHTML=html;
+}
+show();
+</script>
+</body>
+</html>
